@@ -110,6 +110,15 @@
     \end{tabular*}\vspace{-7pt}
 }
 
+% One-row variant of \resumeSubheading: heading on the left, location on
+% the right of the same line.
+\newcommand{\resumeSubheadingShort}[2]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{\small#1} & \text{\small #2} \\
+    \end{tabular*}\vspace{-14pt}
+}
+
 \newcommand{\resumeProjectHeading}[2]{
     \item
     \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
@@ -191,9 +200,8 @@
         \resumeItem{Applied structured evaluation criteria across programming and technical tasks, providing detailed feedback and corrected solutions.}
   \resumeItemListEnd 
       
-  \resumeSubheading  
-      {\normalsize\underline{Open Source Contributions}}{}
-      {{\normalsize\textbf{{Contributor}}}}{Remote}
+  \resumeSubheadingShort
+      {\normalsize\underline{Open Source Contributions}}{Remote}
       \vspace{-2pt}
       \resumeItemListStart
       \resumeItem{Contributed code and documentation fixes to \href{https://github.com/aardappel/lobster}{\textcolor{blue}{\textbf{{aardappel/Lobster}}}} and \href{https://github.com/Garudex-Labs/caracal}{\textcolor{blue}{\textbf{{Garudex-Labs/Caracal}}}}, improving code quality and resolving inconsistencies between documentation and implementation.}
@@ -213,62 +221,55 @@
     \vspace{-4pt}
 
     \resumeProjectHeading
-    {\textbf{\normalsize\underline{FixEngine}} $|$ \footnotesize{\textbf{C++20, CMake, Linux, TCP/IP}} $|$ \href{https://github.com/DrunkTrader/FixEngine}{\textcolor{blue}{\textbf{github.com/drunktrader/FixEngine}}}}{May 2026 -- Aug 2026}\\
-  \vspace{8pt}
-  \resumeItemListStart
-      \resumeItem{Built a low-allocation FIX protocol parsing engine in \textbf{C++20} with a 6-stage pipeline spanning ingestion, tokenization, parsing, validation, formatting, and orchestration.}
-      \vspace{2pt}
-      % \resumeItem{Engineered fixed-capacity \texttt{FixMessage<MaxFields=64>} using \texttt{std::string\_view} for zero-copy field representation, avoiding heap allocation on the hot path and achieving $\sim$2.23 ns/op construction and $\sim$7.34 ns/op field lookup in benchmarks.}
-      % \vspace{2pt}
-      \resumeItem{Designed bounded, zero-copy message storage using fixed-capacity containers and \texttt{std::string\_view}; benchmarked core operations at approximately \textbf{$\sim2$ ns/op}.}
-      \vspace{2pt}
-      \resumeItem{Implemented \textbf{checksum} and \textbf{body length validation} with explicit error types, maintaining deterministic, exception-free control flow on the normal processing path.}
-      \vspace{2pt}
-      % \resumeItem{Shipped 7 test targets with a \textbf{100\% pass rate} covering tokenization, parsing, validation, storage layout, incremental ingestion, and FixEngine integration, built with CMake on Linux.}
-  \resumeItemListEnd
-    \vspace{-6pt}
-
-     \resumeProjectHeading
-    {\textbf{\normalsize{\underline{RedisCLI}}} $|$ \footnotesize{\textbf{C++17, POSIX Sockets, RESP2}} $|$ \href{https://github.com/drunktrader/RedisCLI}{\textcolor{blue}{\textbf{github.com/drunktrader/RedisCLI}}}}{Mar 2026 -- Apr 2026}\\
-    \vspace{8pt}
-    \resumeItemListStart
-        \resumeItem{Built a Redis CLI client from scratch in \textbf{C++17}, implementing the \textbf{RESP2} protocol \textbf{serializer} and \textbf{parser}.}
-        \vspace{2pt}
-        \resumeItem{Implemented event-driven \textbf{Pub/Sub} mode using \textbf{poll()} to multiplex stdin and Redis socket simultaneously - streaming published messages while keeping terminal input responsive via GNU Readline callback API.}
-        \vspace{2pt}
-        % \resumeItem{Orchestrated \textbf{4 services} with Docker Compose, configuring an Nginx reverse proxy and GitHub Actions pipeline to enable zero-downtime deployments.}
-    \resumeItemListEnd
-    \vspace{-6pt}
-
-    \resumeProjectHeading
     {\textbf{\normalsize{\underline{Options Pricing Simulator}}} $|$ \footnotesize{\textbf{Python}} $|$ \href{https://github.com/drunktrader/options-pricing-model}{\textcolor{blue}{\textbf{github.com/drunktrader/options-pricing-model}}}}{Feb 2026 -- Mar 2026}\\
     \vspace{8pt}
     \resumeItemListStart
-        \resumeItem {Developed a \textbf{Monte Carlo} simulation engine to price \textbf{European Options} with configurable simulation runs.}
+        \resumeItem{Priced European options within $\sim$\textbf{1.2\%} of the \textbf{Black-Scholes} value (mean error 0.12 on a $\sim$10.45 call at \textbf{10,000} paths, over \textbf{200 seeded runs}) by building a vectorised \textbf{Monte Carlo} engine over Geometric Brownian Motion paths in NumPy.}
         \vspace{2pt}
-        \resumeItem{Validated results against Black-Scholes analytical model, achieving \textbf{$<$0.03} pricing deviation at \textbf{10,000} simulations.}
+        \resumeItem{Made accuracy measurable: 95\% confidence intervals contained the true price in \textbf{94\%} of runs, with error shrinking as $1/\sqrt{N}$, by adding standard-error reporting, fixed-seed reproducibility, and a validation script.}
         \vspace{2pt}
-        \resumeItem{Computed option sensitivities : Delta ($\Delta$), Vega ($\nu$), Gamma ($\Gamma$), and Theta ($\Theta$) - to support quantitative risk analysis.}
-        \vspace{2pt}    
-    \resumeItemListEnd 
+        \resumeItem{Verified all five Greeks ($\Delta$, $\Gamma$, $\nu$, $\Theta$, $\rho$) against finite-difference estimates within $10^{-4}$, passing \textbf{9 pytest tests}, by deriving the closed-form Greeks and testing each numerically.}
+        \vspace{2pt}
+    \resumeItemListEnd
     \vspace{-6pt}
 
     \resumeProjectHeading
-    {\textbf{\normalsize{\underline{Discord-Vault}}} $|$ \footnotesize{\textbf{Python, SHA256}} $|$ \href{https://github.com/drunktrader/discord-vault}{\textcolor{blue}{\textbf{github.com/drunktrader/discord-vault}}}}{Jul 2026 -- Sep 2026}\\
+    {\textbf{\normalsize\underline{FixEngine}} $|$ \footnotesize{\textbf{C++20, CMake, Linux, TCP/IP}} $|$ \href{https://github.com/DrunkTrader/FixEngine}{\textcolor{blue}{\textbf{github.com/drunktrader/FixEngine}}}}{May 2026 -- Aug 2026}\\
     \vspace{8pt}
     \resumeItemListStart
-        \resumeItem{Developed a secure Discord-based file vault for storing and retrieving encrypted files through a bot interface.}
+        \resumeItem{Achieved allocation-free FIX message storage with $\sim$\textbf{2.6 ns} tag lookup and $\sim$\textbf{1.3 ns} construction (benchmarked at \texttt{-O3}) by designing a fixed-capacity, zero-copy message type over \texttt{std::string\_view}.}
         \vspace{2pt}
-        \resumeItem{Implemented \textbf{SHA-256} based integrity verification to detect file tampering and ensure data consistency.}
+        \resumeItem{Framed messages split across arbitrary TCP reads, or batched several to a read, verified end to end over loopback sockets in an \textbf{12-target test suite}, by building a bounded ingestion buffer (no dynamic allocation) and a \textbf{multi-threaded TCP server} with one engine per connection.}
         \vspace{2pt}
-        \resumeItem{Implemented lossless PNG compression and decompression, reducing image storage overhead while preserving pixel-perfect data integrity.}
+        \resumeItem{Rejected malformed messages with zero exceptions on the normal path, reporting error codes with byte offsets for \textbf{checksum}, \textbf{BodyLength}, missing-tag, and duplicate-tag faults, by implementing a validator that recomputes both from the raw bytes.}
         \vspace{2pt}
-        \resumeItem{Automated file upload, retrieval, and vault management through Discord commands, eliminating the need for a dedicated frontend.}
-        \vspace{2pt}    
     \resumeItemListEnd
-      
+    \vspace{-6pt}
+
+    \resumeProjectHeading
+    {\textbf{\normalsize{\underline{Lazy Clipper}}} $|$ \footnotesize{\textbf{Python, FastAPI, PostgreSQL, Whisper, Docker}} $|$ \href{https://github.com/drunktrader/lazy_clipper}{\textcolor{blue}{\textbf{github.com/drunktrader/lazy\_clipper}}}}{Sep 2026 -- Oct 2026}\\
+    \vspace{8pt}
+    \resumeItemListStart
+        \resumeItem{Turned long YouTube videos into captioned \textbf{1080$\times$1920} vertical clips end to end by building a \textbf{4-stage async pipeline}: download, \textbf{Whisper} transcription, LLM moment ranking through an OpenAI-compatible API, and \textbf{FFmpeg} rendering.}
+        \vspace{2pt}
+        \resumeItem{Made long-running jobs recoverable and observable through per-stage status tracking, retries, and capacity reporting by exposing the pipeline over a \textbf{REST API} on FastAPI and PostgreSQL.}
+        \vspace{2pt}
+        \resumeItem{Published only the frontend to a private \textbf{Tailscale} network, keeping the API and database internal, by deploying with \textbf{Docker Compose}.}
+        \vspace{2pt}
+    \resumeItemListEnd
+
+    % \resumeProjectHeading
+    % {\textbf{\normalsize{\underline{RedisCLI}}} $|$ \footnotesize{\textbf{C++17, POSIX Sockets, RESP2}} $|$ \href{https://github.com/drunktrader/RedisCLI}{\textcolor{blue}{\textbf{github.com/drunktrader/RedisCLI}}}}{Mar 2026 -- Apr 2026}\\
+    % \vspace{8pt}
+    % \resumeItemListStart
+    %     \resumeItem{Implemented a working Redis client from scratch in \textbf{C++17} by writing the \textbf{RESP2} protocol \textbf{serializer} and \textbf{parser} over POSIX sockets.}
+    %     \vspace{2pt}
+    %     \resumeItem{Kept the terminal responsive while streaming live \textbf{Pub/Sub} messages by multiplexing stdin and the Redis socket with \textbf{poll()} and the GNU Readline callback API.}
+    %     \vspace{2pt}
+    % \resumeItemListEnd
+
     \resumeSubHeadingListEnd
-\vspace{-16pt}
+\vspace{-8pt}
 
 % %-----------COURSEWORK-----------
 % \section{\large{COURSEWORK}}
